@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carbon Fiber Vision Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="Application header">
+        <div class="title-block">
+          <div class="material-chip" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Composite inspection demonstrator</p>
+            <h1>Carbon Fiber Vision Lab</h1>
+          </div>
+        </div>
+        <div class="status-strip" aria-label="Live visualization readings">
+          <div>
+            <span id="contrastMetric">0.0%</span>
+            <small>defect contrast</small>
+          </div>
+          <div>
+            <span id="clutterMetric">0</span>
+            <small>texture clutter</small>
+          </div>
+          <div>
+            <span id="angleMetric">0</span>
+            <small>angle sensitivity</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Carbon fiber visualization workspace">
+        <section class="visual-area" aria-label="Rendered carbon fiber sheet">
+          <div class="scene-frame">
+            <canvas id="sceneCanvas" aria-label="Simulated optical camera view of woven carbon fiber"></canvas>
+            <div class="scene-hud" aria-hidden="true">
+              <span>optical camera</span>
+              <span id="cameraReadout">yaw 0 deg / pitch 0 deg</span>
+            </div>
+          </div>
+
+          <div class="analysis-row">
+            <div class="analysis-panel">
+              <canvas id="analysisCanvas" aria-label="Simplified machine vision response map"></canvas>
+              <div class="panel-caption">
+                <span>machine response</span>
+                <strong id="detectionReadout">0.0% flagged</strong>
+              </div>
+            </div>
+            <div class="note-panel" aria-label="Visualization summary">
+              <h2>Why this is hard</h2>
+              <p id="summaryText">
+                Directional glare and natural weave variation are competing with the defect signal.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="controls" aria-label="Visualization controls">
+          <div class="control-group">
+            <h2>Material</h2>
+            <label class="slider-row">
+              <span>Fiber anisotropy</span>
+              <output id="anisotropyValue">72</output>
+              <input data-setting="anisotropy" type="range" min="0" max="100" value="72" />
+            </label>
+            <label class="slider-row">
+              <span>Reflectivity</span>
+              <output id="reflectivityValue">68</output>
+              <input data-setting="reflectivity" type="range" min="0" max="100" value="68" />
+            </label>
+            <label class="slider-row">
+              <span>Weave non-uniformity</span>
+              <output id="nonUniformityValue">46</output>
+              <input data-setting="nonUniformity" type="range" min="0" max="100" value="46" />
+            </label>
+            <label class="slider-row">
+              <span>Weave seed</span>
+              <output id="seedValue">19</output>
+              <input data-setting="seed" type="range" min="1" max="99" value="19" />
+            </label>
+          </div>
+
+          <div class="control-group">
+            <h2>Camera</h2>
+            <label class="slider-row">
+              <span>Yaw</span>
+              <output id="yawValue">12 deg</output>
+              <input data-setting="yaw" type="range" min="-32" max="32" value="12" />
+            </label>
+            <label class="slider-row">
+              <span>Pitch</span>
+              <output id="pitchValue">-6 deg</output>
+              <input data-setting="pitch" type="range" min="-22" max="22" value="-6" />
+            </label>
+          </div>
+
+          <div class="control-group">
+            <h2>Defect</h2>
+            <label class="slider-row">
+              <span>Subtle defect strength</span>
+              <output id="defectValue">32</output>
+              <input data-setting="defect" type="range" min="0" max="100" value="32" />
+            </label>
+            <label class="slider-row">
+              <span>Defect size</span>
+              <output id="defectSizeValue">42</output>
+              <input data-setting="defectSize" type="range" min="18" max="74" value="42" />
+            </label>
+            <label class="slider-row">
+              <span>Detection threshold</span>
+              <output id="thresholdValue">58</output>
+              <input data-setting="threshold" type="range" min="10" max="90" value="58" />
+            </label>
+          </div>
+
+          <div class="preset-row" aria-label="Preset controls">
+            <button type="button" data-preset="clean">Clean sheet</button>
+            <button type="button" data-preset="hard">Hard case</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

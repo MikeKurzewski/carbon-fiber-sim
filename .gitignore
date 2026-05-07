@@ -1,0 +1,9 @@
+# Local browser automation and generated test artifacts
+.playwright-cli/
+output/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
