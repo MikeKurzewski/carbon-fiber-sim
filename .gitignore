@@ -2,6 +2,10 @@
 .playwright-cli/
 output/
 
+# Dependencies and local deployment metadata
+node_modules/
+.vercel/
+
 # OS and editor files
 .DS_Store
 Thumbs.db

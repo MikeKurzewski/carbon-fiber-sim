@@ -35,4 +35,4 @@ Then open `http://localhost:8000`.
 
 ## Deployment
 
-Because this is a static site, it can be deployed with GitHub Pages or any static hosting provider. For GitHub Pages, publish the repository root from the `main` branch.
+Because this is a static site, it can be deployed with Vercel, GitHub Pages, or any static hosting provider. For Vercel Web Analytics, enable Analytics in the Vercel project dashboard and redeploy the latest `main` branch. The HTML entry point already includes the Vercel Analytics loader.
